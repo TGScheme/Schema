@@ -521,6 +521,7 @@ updateTranscribeAudio#88617090 flags:# final:flags.0?true transcription_id:long 
 updateBotProfileWidget#8ecbfbed flags:# bot_id:long widget:flags.0?BotProfileWidget = Update;
 updateBotSubscriptionExpire#a8ae3eb1 user_id:long payload:string until_date:int qts:int = Update;
 updateBotProfileWidgetQuery#a9e0f526 flags:# query_id:long query_type:WidgetQueryType user_id:long data:bytes wallet_card:flags.0?wallet.Card = Update;
+updateAgentSettings#ba97db77 settings:agent.Settings = Update;
 updateBotProfileWidgetData#e8c61aa8 bot_id:long chat_data:string = Update;
 
 updates.state#a56c2a3e pts:int qts:int date:int seq:int unread_count:int = updates.State;
@@ -2451,6 +2452,8 @@ transcriptionModel#c16f15 document:Document languages:Vector<string> version:int
 
 voipModel#1736aece document:Document version:int = VoipModel;
 
+agent.models#32d50b38 flags:# models:Vector<agent.Model> next_offset:flags.0?string = agent.Models;
+
 walletStakingActionWithdrawPending#34e46ca8 = WalletStakingAction;
 walletStakingActionDeposit#55b9ed3b = WalletStakingAction;
 walletStakingActionWithdraw#f18bd73 = WalletStakingAction;
@@ -2458,6 +2461,13 @@ walletStakingActionWithdraw#f18bd73 = WalletStakingAction;
 walletStakingPrepared#3ea23faf destination:string value:long body:bytes = wallet.StakingPrepared;
 
 messages.messageEmpty#3f4e0648 = messages.Message;
+
+agent.settings#41ff3dd7 flags:# effort_supported:flags.4?true keys:Vector<agent.ProviderKey> active_provider:flags.0?string model:flags.1?string model_name:flags.2?string effort:flags.3?string = agent.Settings;
+
+agent.providersNotModified#43f756ad = agent.Providers;
+agent.providers#872297f2 hash:long providers:Vector<agent.Provider> = agent.Providers;
+
+agentProvider#47327c87 flags:# models_searchable:flags.0?true id:string title:string vendor:string key_url:string icon_emoji_id:flags.1?long = agent.Provider;
 
 feedPosition#5059dc73 date:int peer:Peer id:int = FeedPosition;
 
@@ -2471,6 +2481,8 @@ inputFeedEvent#6f89170e peer:InputPeer msg_id:int action:string surface:string f
 
 walletStakingInfo#77f36bf3 flags:# halted:flags.0?true deposits_closed:flags.1?true apr:double staked:long available:long pending_ton:long round_closes_at:int = wallet.StakingInfo;
 
+agent.providerKey#784d7e10 provider:string key_last4:string date_connected:int = agent.ProviderKey;
+
 premiumGiftOption#79c059f7 flags:# months:int currency:string amount:long bot_url:flags.1?string store_product:flags.0?string = PremiumGiftOption;
 
 feed.interestCategoriesNotModified#79cf2195 = feed.InterestCategories;
@@ -2483,6 +2495,8 @@ mnemonic.decryptedKeyPart#8b90dd08 share:bytes = mnemonic.DecryptedKeyPart;
 messages.webViewResult#aadf159b result:BotInlineResult users:Vector<User> = messages.WebViewResult;
 
 feed.forYouFeed#bea16ebd flags:# items:Vector<FeedItem> chats:Vector<Chat> users:Vector<User> recommendation_id:flags.0?long = feed.ForYouFeed;
+
+agentModel#d5d43c2a flags:# effort_supported:flags.2?true id:string name:string description:flags.0?string icon_emoji_id:flags.1?long = agent.Model;
 
 feed.feedMessagesNotModified#db1a3503 = feed.FeedMessages;
 feed.feedMessages#dcf754b9 flags:# max_position:flags.0?FeedPosition min_position:flags.1?FeedPosition read_max_position:flags.2?FeedPosition messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = feed.FeedMessages;
@@ -3419,5 +3433,14 @@ feed.getFeed#7e76d7d3 flags:# offset_to_max_read:flags.3?true filter_id:int offs
 feed.setInterestCategories#9f2958dc category_ids:Vector<int> = Bool;
 feed.readFeed#b436c1ff filter_id:int max_position:FeedPosition = Updates;
 feed.getInterestCategories#ba7a1dba hash:long = feed.InterestCategories;
+
+agent.setModel#217e5447 model:string = agent.Settings;
+agent.setEffort#78f1d2c7 effort:string = agent.Settings;
+agent.disconnect#9abcf719 provider:string = agent.Settings;
+agent.setActiveProvider#bcb25188 provider:string = agent.Settings;
+agent.getProviders#ce0e7413 hash:long = agent.Providers;
+agent.getModels#e8d52912 flags:# provider:string query:flags.0?string offset:flags.1?string limit:int = agent.Models;
+agent.getSettings#fb0f9757 = agent.Settings;
+agent.connect#ff2471ec provider:string key:string = agent.Settings;
 
 // LAYER 235
