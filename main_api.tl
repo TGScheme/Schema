@@ -2484,7 +2484,7 @@ inputSimBindDiagnosticSubscription#24ece61c flags:# subscription_id:int slot_ind
 
 messages.messageEmpty#3f4e0648 = messages.Message;
 
-feedSettings#721251fe flags:# exclude_archive:flags.0?true open_added:flags.1?true filter_ids:Vector<int> for_you_translate_to_lang:flags.2?string for_you_do_not_translate_langs:flags.3?Vector<string> = FeedSettings;
+feedSettings#721251fe flags:# exclude_archive:flags.0?true open_added:flags.1?true expanded_view:flags.4?true filter_ids:Vector<int> for_you_translate_to_lang:flags.2?string for_you_do_not_translate_langs:flags.3?Vector<string> = FeedSettings;
 
 premiumGiftOption#79c059f7 flags:# months:int currency:string amount:long bot_url:flags.1?string store_product:flags.0?string = PremiumGiftOption;
 
@@ -3458,8 +3458,9 @@ feed.getSponsoredMessages#87af16d4 flags:# for_you:flags.0?true = messages.Spons
 feed.setChannelHidden#1e9646f1 channel:InputChannel hidden:Bool = Bool;
 feed.getSettings#c840bdc7 = FeedSettings;
 feed.setForYouSettings#de270467 flags:# translate_to_lang:flags.0?string do_not_translate_langs:flags.1?Vector<string> = FeedSettings;
-feed.translatePosts#e6d7795e posts:Vector<InputFeedPost> to_lang:string = messages.TranslatedText;
+feed.translatePosts#e6d7795e posts:Vector<feed.InputFeedPost> to_lang:string = messages.TranslatedText;
 feed.getHiddenChannels#ed7bf82b flags:# query:flags.0?string offset:string limit:int = feed.HiddenChannels;
 feed.setSelectedTab#fc22dbd8 open_added:Bool = FeedSettings;
+feed.setExpandedView#d09bf9b7 expanded_view:Bool = FeedSettings;
 
 // LAYER 237
