@@ -364,6 +364,7 @@ updateReadHistoryInbox#9e84bc99 flags:# folder_id:flags.0?int peer:Peer top_msg_
 updateReadHistoryOutbox#2f2f21bf peer:Peer max_id:int pts:int pts_count:int = Update;
 updateWebPage#7f891213 webpage:WebPage pts:int pts_count:int = Update;
 updateReadMessagesContents#f8227181 flags:# messages:Vector<int> pts:int pts_count:int date:flags.0?int = Update;
+updateChannelTooLong#54dec275 flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int last_message:flags.2?Message read_inbox_max_id:flags.3?int read_outbox_max_id:flags.3?int = Update;
 updateChannel#635b4c09 channel_id:long = Update;
 updateNewChannelMessage#62ba04d9 message:Message pts:int pts_count:int = Update;
 updateReadChannelInbox#922e6e10 flags:# folder_id:flags.0?int channel_id:long max_id:int still_unread_count:int pts:int = Update;
@@ -521,10 +522,9 @@ updateBotProfileWidget#8ecbfbed flags:# bot_id:long widget:flags.0?BotProfileWid
 updateReadFeed#74585fb1 flags:# filter_id:int max_position:FeedPosition unread_count:flags.0?int unread_muted_count:flags.0?int = Update;
 updateSimBindState#c5adbac5 state:account.SimBindState = Update;
 updateForYouSettings#b61725ae settings:FeedSettings = Update;
-updateChannelTooLong#54dec275 flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int last_message:flags.2?Message read_inbox_max_id:flags.3?int read_outbox_max_id:flags.3?int = Update;
 updateTranscribeAudio#88617090 flags:# final:flags.0?true transcription_id:long text:string = Update;
-updateMasks#942ba29d = Update;
 updateBotSubscriptionExpire#a8ae3eb1 user_id:long payload:string until_date:int qts:int = Update;
+updateDeleteMessagesUpTo#a1e909fc flags:# peer:Peer top_msg_id:flags.0?int max_id:int pts:int pts_count:int = Update;
 updateAgentSettings#ba97db77 settings:agent.Settings = Update;
 
 updates.state#a56c2a3e pts:int qts:int date:int seq:int unread_count:int = updates.State;
@@ -2469,6 +2469,8 @@ inputFeedEvent#6f89170e peer:InputPeer msg_id:int action:string surface:string f
 
 voipModel#1736aece document:Document version:int = VoipModel;
 
+walletStakingInfo#d90a0d4a flags:# halted:flags.0?true deposits_closed:flags.1?true apr:double staked:long available:long pending_ton:long round_closes_at:int daily_profit:flags.2?long monthly_profit:flags.3?long earned_total:flags.4?long = wallet.StakingInfo;
+
 walletStakingPrepared#3ea23faf destination:string value:long body:bytes = wallet.StakingPrepared;
 
 walletStakingActionDeposit#55b9ed3b = WalletStakingAction;
@@ -2536,19 +2538,11 @@ payments.resaleStarGifts#4f4956e5 flags:# count:int gifts:Vector<StarGift> next_
 fragment.assignUsernameResultAssigned#5097fa34 = fragment.AssignUsernameResult;
 fragment.assignUsernameResultWallet#f70de2b1 nft_address:string payload:bytes amount:long = fragment.AssignUsernameResult;
 
-maskModel#5d061899 name:string document:Document = MaskModel;
-
-mapIndex#5d6f1e18 index:Document style:Document glyphs:Document = MapIndex;
-
 account.simBindState#61636c5 flags:# bound:flags.0?true primary:flags.1?true weak:flags.2?true required:flags.4?true restricted:flags.5?true limited:flags.6?true until_date:flags.3?int prompt:flags.7?SimBindPrompt next_check:flags.8?int last_seq:flags.9?long = account.SimBindState;
 
 fragment.collectibleInfo#6269af9f flags:# bot_allowed:flags.0?true assigned_to_my_wallet:flags.4?true backdrop:flags.1?ShareThemeBackdropOption assigned_to:flags.2?Peer owner_address:flags.3?string purchase_date:int currency:string amount:long crypto_currency:string crypto_amount:long url:string chats:Vector<Chat> users:Vector<User> = fragment.CollectibleInfo;
 
-maskVariant#653bcb25 id:long platform:string document:Document = MaskVariant;
-
 inputSimEnvironment#6b3c7f34 flags:# wifi:flags.0?true cellular:flags.1?true vpn:flags.2?true roaming:flags.3?true airplane:flags.4?true network_mcc_mnc:flags.5?string = InputSimEnvironment;
-
-mask#768ca5e4 id:long access_hash:long slug:string title:string preview:Document variants:Vector<MaskVariant> hash:long = Mask;
 
 agent.providerKey#784d7e10 provider:string key_last4:string date_connected:int = agent.ProviderKey;
 
@@ -2558,9 +2552,6 @@ inputSimSlot#7af0f2ff flags:# embedded:flags.1?true number_readable:flags.4?true
 
 mnemonic.decryptedKeyPart#8b90dd08 share:bytes = mnemonic.DecryptedKeyPart;
 
-masks#98975cfc hash:long masks:Vector<Mask> = masks.InstalledMasks;
-masksNotModified#d2540d0a = masks.InstalledMasks;
-
 messages.webViewResult#aadf159b result:BotInlineResult users:Vector<User> = messages.WebViewResult;
 
 inputSimStatus#becc02d8 flags:# fresh:flags.0?true ambiguous:flags.2?true permission_prompted:flags.8?true status:SimMatchStatus trigger:string seq:long check_date:int matched_subscription_id:flags.1?int slots:flags.3?Vector<InputSimSlot> active_subscription_count:flags.4?int env:flags.5?InputSimEnvironment ios_auth_status:flags.6?string ios_hint:flags.7?string = InputSimStatus;
@@ -2569,16 +2560,11 @@ videoMessageTrackEvent#bf7291fb flags:# instant:flags.0?true pts:long data:Video
 
 transcriptionTimestamp#c1032f2 offset:int time_ms:int = TranscriptionTimestamp;
 
-inputMaskID#c122b1d8 id:long access_hash:long = InputMask;
-inputMaskSlug#cb7f6415 slug:string = InputMask;
-
 videoMessageMappedTrack#c5f46c2a rect:Rect = VideoMessageMappedTrack;
 
 videoMessageDisplayMetadata#d42e08eb events:Vector<VideoMessageTrackEvent> = VideoMessageDisplayMetadata;
 
 agentModel#d5d43c2a flags:# effort_supported:flags.2?true id:string name:string description:flags.0?string icon_emoji_id:flags.1?long = agent.Model;
-
-walletStakingInfo#d90a0d4a flags:# halted:flags.0?true deposits_closed:flags.1?true apr:double staked:long available:long pending_ton:long round_closes_at:int daily_profit:flags.2?long monthly_profit:flags.3?long earned_total:flags.4?long = wallet.StakingInfo;
 
 account.simBindNonce#e051a698 nonce:string expires:int = account.SimBindNonce;
 
@@ -3087,7 +3073,6 @@ messages.forwardMessage#33963bf9 peer:InputPeer id:int random_id:long = Updates;
 messages.getShareTheme#761b1c73 peer:InputPeer = ShareTheme;
 messages.getStatsURL#812c2ae6 flags:# dark:flags.0?true peer:InputPeer params:string = StatsURL;
 messages.getAllChats#875f74be except_ids:Vector<long> = messages.Chats;
-messages.getMapIndex#b6a54610 version:int = MapIndex;
 messages.setWebViewResult#e41cd11d query_id:long result:InputBotInlineResult = Bool;
 messages.getMapPacks#e05bab8a version:int roots:Vector<long> = Vector<Document>;
 
@@ -3553,4 +3538,4 @@ agent.getModels#e8d52912 flags:# provider:string query:flags.0?string offset:fla
 agent.getSettings#fb0f9757 = agent.Settings;
 agent.connect#ff2471ec provider:string key:string = agent.Settings;
 
-// LAYER 240
+// LAYER 239
